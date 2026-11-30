@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-10-19T11:14:22.927Z",
+  "generated_at": "2026-11-30T06:23:08.522Z",
   "byDate": {
     "2026-09-18": {
-      "rows": 53,
-      "present": 212,
-      "ai": 200,
+      "rows": 54,
+      "present": 216,
+      "ai": 204,
       "err": 12,
       "none": 0,
       "missing": 0,
-      "aiRows": 53
+      "aiRows": 54
     },
     "2026-09-19": {
       "rows": 121,
@@ -56,13 +56,13 @@
       "aiRows": 132
     },
     "2026-09-28": {
-      "rows": 79,
-      "present": 316,
-      "ai": 307,
+      "rows": 82,
+      "present": 328,
+      "ai": 319,
       "err": 9,
       "none": 0,
       "missing": 0,
-      "aiRows": 78
+      "aiRows": 81
     },
     "2026-09-29": {
       "rows": 120,
@@ -92,13 +92,13 @@
       "aiRows": 128
     },
     "2026-10-02": {
-      "rows": 4,
-      "present": 16,
-      "ai": 15,
+      "rows": 5,
+      "present": 20,
+      "ai": 19,
       "err": 1,
       "none": 0,
       "missing": 0,
-      "aiRows": 4
+      "aiRows": 5
     },
     "2026-10-03": {
       "rows": 148,
@@ -110,49 +110,13 @@
       "aiRows": 147
     },
     "2026-10-05": {
-      "rows": 181,
-      "present": 724,
-      "ai": 706,
+      "rows": 183,
+      "present": 732,
+      "ai": 714,
       "err": 18,
       "none": 0,
       "missing": 0,
-      "aiRows": 181
-    },
-    "2026-10-07": {
-      "rows": 188,
-      "present": 752,
-      "ai": 737,
-      "err": 15,
-      "none": 0,
-      "missing": 0,
-      "aiRows": 187
-    },
-    "2026-10-08": {
-      "rows": 188,
-      "present": 752,
-      "ai": 736,
-      "err": 16,
-      "none": 0,
-      "missing": 0,
-      "aiRows": 188
-    },
-    "2026-10-09": {
-      "rows": 190,
-      "present": 760,
-      "ai": 748,
-      "err": 12,
-      "none": 0,
-      "missing": 0,
-      "aiRows": 190
-    },
-    "2026-10-11": {
-      "rows": 1,
-      "present": 4,
-      "ai": 4,
-      "err": 0,
-      "none": 0,
-      "missing": 0,
-      "aiRows": 1
+      "aiRows": 183
     },
     "2026-10-06": {
       "rows": 196,
@@ -163,32 +127,68 @@
       "missing": 0,
       "aiRows": 196
     },
+    "2026-10-07": {
+      "rows": 189,
+      "present": 756,
+      "ai": 741,
+      "err": 15,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 188
+    },
+    "2026-10-08": {
+      "rows": 189,
+      "present": 756,
+      "ai": 740,
+      "err": 16,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 189
+    },
+    "2026-10-09": {
+      "rows": 190,
+      "present": 760,
+      "ai": 748,
+      "err": 12,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 190
+    },
     "2026-10-10": {
-      "rows": 6,
-      "present": 24,
-      "ai": 24,
+      "rows": 7,
+      "present": 28,
+      "ai": 28,
       "err": 0,
       "none": 0,
       "missing": 0,
-      "aiRows": 6
+      "aiRows": 7
+    },
+    "2026-10-11": {
+      "rows": 1,
+      "present": 4,
+      "ai": 4,
+      "err": 0,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 1
     },
     "2026-10-12": {
-      "rows": 174,
-      "present": 696,
-      "ai": 679,
+      "rows": 176,
+      "present": 704,
+      "ai": 687,
       "err": 17,
       "none": 0,
       "missing": 0,
-      "aiRows": 173
+      "aiRows": 175
     },
     "2026-10-13": {
-      "rows": 181,
-      "present": 724,
-      "ai": 713,
+      "rows": 182,
+      "present": 728,
+      "ai": 717,
       "err": 11,
       "none": 0,
       "missing": 0,
-      "aiRows": 180
+      "aiRows": 181
     },
     "2026-10-14": {
       "rows": 178,
@@ -200,31 +200,31 @@
       "aiRows": 178
     },
     "2026-10-15": {
-      "rows": 177,
-      "present": 708,
-      "ai": 690,
+      "rows": 178,
+      "present": 712,
+      "ai": 694,
       "err": 18,
       "none": 0,
       "missing": 0,
-      "aiRows": 176
+      "aiRows": 177
     },
     "2026-10-16": {
-      "rows": 190,
-      "present": 760,
-      "ai": 744,
+      "rows": 191,
+      "present": 764,
+      "ai": 748,
       "err": 16,
       "none": 0,
       "missing": 0,
-      "aiRows": 190
+      "aiRows": 191
     },
     "2026-10-17": {
-      "rows": 183,
-      "present": 732,
-      "ai": 720,
+      "rows": 185,
+      "present": 740,
+      "ai": 728,
       "err": 12,
       "none": 0,
       "missing": 0,
-      "aiRows": 183
+      "aiRows": 185
     },
     "2026-10-18": {
       "rows": 4,
@@ -234,16 +234,331 @@
       "none": 0,
       "missing": 0,
       "aiRows": 4
+    },
+    "2026-10-21": {
+      "rows": 177,
+      "present": 708,
+      "ai": 693,
+      "err": 15,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 176
+    },
+    "2026-10-22": {
+      "rows": 180,
+      "present": 720,
+      "ai": 705,
+      "err": 15,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 179
+    },
+    "2026-10-23": {
+      "rows": 2,
+      "present": 8,
+      "ai": 8,
+      "err": 0,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 2
+    },
+    "2026-10-24": {
+      "rows": 181,
+      "present": 724,
+      "ai": 709,
+      "err": 15,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 180
+    },
+    "2026-10-25": {
+      "rows": 1,
+      "present": 4,
+      "ai": 4,
+      "err": 0,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 1
+    },
+    "2026-10-27": {
+      "rows": 178,
+      "present": 712,
+      "ai": 699,
+      "err": 13,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 177
+    },
+    "2026-10-28": {
+      "rows": 174,
+      "present": 696,
+      "ai": 685,
+      "err": 11,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 173
+    },
+    "2026-10-29": {
+      "rows": 152,
+      "present": 608,
+      "ai": 603,
+      "err": 5,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 152
+    },
+    "2026-10-30": {
+      "rows": 1,
+      "present": 4,
+      "ai": 4,
+      "err": 0,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 1
+    },
+    "2026-11-02": {
+      "rows": 172,
+      "present": 688,
+      "ai": 676,
+      "err": 12,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 171
+    },
+    "2026-11-03": {
+      "rows": 182,
+      "present": 728,
+      "ai": 715,
+      "err": 13,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 182
+    },
+    "2026-11-04": {
+      "rows": 174,
+      "present": 696,
+      "ai": 687,
+      "err": 9,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 173
+    },
+    "2026-11-05": {
+      "rows": 167,
+      "present": 668,
+      "ai": 661,
+      "err": 7,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 166
+    },
+    "2026-11-06": {
+      "rows": 177,
+      "present": 708,
+      "ai": 129,
+      "err": 579,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 33
+    },
+    "2026-11-07": {
+      "rows": 146,
+      "present": 584,
+      "ai": 577,
+      "err": 7,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 146
+    },
+    "2026-11-08": {
+      "rows": 1,
+      "present": 4,
+      "ai": 4,
+      "err": 0,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 1
+    },
+    "2026-11-09": {
+      "rows": 2,
+      "present": 8,
+      "ai": 8,
+      "err": 0,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 2
+    },
+    "2026-11-12": {
+      "rows": 147,
+      "present": 588,
+      "ai": 581,
+      "err": 7,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 146
+    },
+    "2026-11-13": {
+      "rows": 187,
+      "present": 748,
+      "ai": 545,
+      "err": 203,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 139
+    },
+    "2026-10-04": {
+      "rows": 1,
+      "present": 4,
+      "ai": 4,
+      "err": 0,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 1
+    },
+    "2026-11-14": {
+      "rows": 168,
+      "present": 672,
+      "ai": 4,
+      "err": 668,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 1
+    },
+    "2026-11-15": {
+      "rows": 1,
+      "present": 4,
+      "ai": 4,
+      "err": 0,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 1
+    },
+    "2026-11-16": {
+      "rows": 173,
+      "present": 692,
+      "ai": 686,
+      "err": 6,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 172
+    },
+    "2026-11-17": {
+      "rows": 164,
+      "present": 656,
+      "ai": 647,
+      "err": 9,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 164
+    },
+    "2026-11-18": {
+      "rows": 165,
+      "present": 660,
+      "ai": 606,
+      "err": 54,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 154
+    },
+    "2026-11-19": {
+      "rows": 161,
+      "present": 644,
+      "ai": 17,
+      "err": 627,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 5
+    },
+    "2026-11-20": {
+      "rows": 169,
+      "present": 676,
+      "ai": 670,
+      "err": 6,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 168
+    },
+    "2026-11-21": {
+      "rows": 152,
+      "present": 608,
+      "ai": 602,
+      "err": 6,
+      "none": 0,
+      "missing": 0,
+      "aiRows": 151
+    },
+    "2026-11-23": {
+      "rows": 144,
+      "present": 576,
+      "ai": 427,
+      "err": 5,
+      "none": 144,
+      "missing": 0,
+      "aiRows": 143
+    },
+    "2026-11-24": {
+      "rows": 1,
+      "present": 4,
+      "ai": 3,
+      "err": 0,
+      "none": 1,
+      "missing": 0,
+      "aiRows": 1
+    },
+    "2026-11-25": {
+      "rows": 156,
+      "present": 624,
+      "ai": 410,
+      "err": 58,
+      "none": 156,
+      "missing": 0,
+      "aiRows": 140
+    },
+    "2026-11-26": {
+      "rows": 160,
+      "present": 640,
+      "ai": 0,
+      "err": 480,
+      "none": 160,
+      "missing": 0,
+      "aiRows": 0
+    },
+    "2026-11-27": {
+      "rows": 149,
+      "present": 596,
+      "ai": 0,
+      "err": 447,
+      "none": 149,
+      "missing": 0,
+      "aiRows": 0
+    },
+    "2026-11-28": {
+      "rows": 153,
+      "present": 612,
+      "ai": 0,
+      "err": 459,
+      "none": 153,
+      "missing": 0,
+      "aiRows": 0
+    },
+    "2026-11-29": {
+      "rows": 1,
+      "present": 4,
+      "ai": 0,
+      "err": 3,
+      "none": 1,
+      "missing": 0,
+      "aiRows": 0
     }
   },
   "totals": {
-    "rows": 3337,
-    "present": 13348,
-    "ai": 13047,
-    "err": 301,
-    "none": 0,
+    "rows": 7673,
+    "present": 30692,
+    "ai": 25888,
+    "err": 4040,
+    "none": 764,
     "missing": 0,
-    "aiRows": 3327
+    "aiRows": 6645
   },
   "errSamples": {
     "2026-09-18": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
@@ -259,15 +574,42 @@
     "2026-10-02": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
     "2026-10-03": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
     "2026-10-05": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-10-06": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
     "2026-10-07": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
     "2026-10-08": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
     "2026-10-09": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
-    "2026-10-06": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
     "2026-10-12": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
     "2026-10-13": "Gemini 502: <!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=dev",
     "2026-10-14": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
     "2026-10-15": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
     "2026-10-16": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
-    "2026-10-17": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene"
+    "2026-10-17": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-10-21": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-10-22": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-10-24": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-10-27": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-10-28": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-10-29": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-02": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-03": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-04": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-05": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-06": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-07": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-12": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-13": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studi",
+    "2026-11-14": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studi",
+    "2026-11-16": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-17": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-18": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-19": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studi",
+    "2026-11-20": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-21": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-23": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Unable to process input image. Please retry or report in https://developers.gene",
+    "2026-11-25": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studi",
+    "2026-11-26": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studi",
+    "2026-11-27": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studi",
+    "2026-11-28": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studi",
+    "2026-11-29": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studi"
   }
 }
