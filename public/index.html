@@ -261,13 +261,75 @@
 </style>
 </head>
 <body>
+<!-- ============================================================
+     AUTH BOOTSTRAP — runs before anything else. If no session,
+     redirect to /login.html. Sets window.__ME = { user, blocks }
+     and window.__CURRENT_BLOCK (persisted in localStorage).
+     All subsequent /api/* fetches pass ?block=<picked> via the
+     wrapped window.fetch below.
+============================================================ -->
+<script>
+(function(){
+  window.__CURRENT_BLOCK = (function(){
+    try { return localStorage.getItem('mdm_block') || 'all'; } catch { return 'all'; }
+  })();
+
+  // Gate: before any dashboard script runs, confirm an active session.
+  // Blocks the rest of the page from executing until we know who the user is.
+  const script = document.createElement('script');
+  script.textContent = '/* placeholder */';
+  const gate = fetch('/api/me', { credentials: 'same-origin' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(me => {
+      window.__ME = me;
+      // If user has only one block, lock the view to it.
+      if (!me.blocks || me.blocks.length === 0) throw 'no blocks';
+      if (me.blocks.length === 1) window.__CURRENT_BLOCK = me.blocks[0];
+      else if (window.__CURRENT_BLOCK !== 'all' && !me.blocks.includes(window.__CURRENT_BLOCK)) {
+        window.__CURRENT_BLOCK = 'all';
+      }
+    })
+    .catch(err => {
+      if (err === 401 || err === 'no blocks') { location.replace('/login.html'); }
+      else { document.body.innerHTML = '<p style="padding:24px;font:14px sans-serif">Session check failed. <a href="/login.html">Sign in</a>.</p>'; }
+      throw err;
+    });
+
+  // Wrap window.fetch: silently inject ?block= on /api/* GETs so every existing
+  // data call in this page respects the active block without rewriting them.
+  const origFetch = window.fetch;
+  window.fetch = function(input, init) {
+    try {
+      const url = typeof input === 'string' ? input : input.url;
+      const method = (init && init.method) || (typeof input === 'object' && input.method) || 'GET';
+      if (url && url.startsWith('/api/') && method.toUpperCase() === 'GET' && !url.includes('block=')) {
+        const sep = url.includes('?') ? '&' : '?';
+        const b = window.__CURRENT_BLOCK || 'all';
+        const newUrl = url + sep + 'block=' + encodeURIComponent(b);
+        if (typeof input === 'string') input = newUrl;
+        else input = new Request(newUrl, input);
+      }
+    } catch(e) { /* fall through to original */ }
+    return origFetch.call(this, input, init);
+  };
+
+  // Export the gate promise so dashboard code can await it if it wants to.
+  window.__AUTH_READY = gate;
+})();
+</script>
   <div class="topbar">
     <div class="row">
       <div>
         <h1>Mid-Day Meal Monitoring</h1>
-        <div class="sub">Hargaon Block · Sitapur · Nipun Bharat</div>
+        <div class="sub" id="siteSub">Sitapur · Nipun Bharat</div>
       </div>
       <div class="meta">
+        <div id="authBar" style="display:none;align-items:center;gap:10px;font-size:12px;color:#5a6672">
+          <label for="blockPicker" style="font-weight:600">Block:</label>
+          <select id="blockPicker" style="padding:4px 8px;border:1px solid #d4dae0;border-radius:6px;background:#fff;font:inherit;color:#141c25"></select>
+          <span id="userBadge" style="padding:3px 8px;background:#eef2f6;border-radius:12px;color:#0b3d5c;font-weight:600"></span>
+          <a id="logoutBtn" href="#" style="color:#5a6672;text-decoration:underline;cursor:pointer">Logout</a>
+        </div>
         <div id="dateline">—</div>
         <div id="liveStamp" class="livestamp"></div>
         <div id="testChip" class="testchip" role="button" tabindex="0" title="Peer-comparison preview — not part of the live monitoring">Test</div>
@@ -2045,6 +2107,60 @@ async function refreshLive(){
   // evening run.) Also re-checks when the tab regains focus.
   setInterval(()=>{ refreshLive().catch(()=>{}); }, 120000); // every 2 minutes
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refreshLive().catch(()=>{}); });
+})();
+</script>
+<script>
+// ============================================================
+// AUTH UI — populate the block switcher + user badge once auth resolves.
+// Changing the block reloads the page so every data fetch re-runs scoped
+// to the new ?block=. Simpler and more reliable than hunting down every
+// render path to re-trigger it from JS.
+// ============================================================
+(function(){
+  if (!window.__AUTH_READY) return;
+  window.__AUTH_READY.then(() => {
+    const me = window.__ME || {};
+    const blocks = me.blocks || [];
+    const bar = document.getElementById('authBar');
+    if (bar) bar.style.display = 'flex';
+
+    const badge = document.getElementById('userBadge');
+    if (badge) badge.textContent = me.user || '';
+
+    const sub = document.getElementById('siteSub');
+    if (sub) {
+      const cur = window.__CURRENT_BLOCK;
+      sub.textContent = (cur && cur !== 'all' ? (cur + ' · ') : 'All blocks · ') + 'Sitapur · Nipun Bharat';
+    }
+
+    const picker = document.getElementById('blockPicker');
+    if (picker) {
+      // "All" only for users with more than one block.
+      if (blocks.length > 1) {
+        const o = document.createElement('option'); o.value = 'all'; o.textContent = 'All blocks';
+        picker.appendChild(o);
+      }
+      for (const b of blocks) {
+        const o = document.createElement('option'); o.value = b; o.textContent = b;
+        picker.appendChild(o);
+      }
+      picker.value = window.__CURRENT_BLOCK;
+      // Lock the picker when the user only has one block.
+      if (blocks.length <= 1) picker.disabled = true;
+      picker.addEventListener('change', () => {
+        try { localStorage.setItem('mdm_block', picker.value); } catch {}
+        location.reload();
+      });
+    }
+
+    const logout = document.getElementById('logoutBtn');
+    if (logout) logout.addEventListener('click', async (e) => {
+      e.preventDefault();
+      try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }); } catch {}
+      try { localStorage.removeItem('mdm_block'); } catch {}
+      location.replace('/login.html');
+    });
+  }).catch(() => { /* already redirected */ });
 })();
 </script>
 </body>

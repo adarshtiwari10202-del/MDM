@@ -3,9 +3,14 @@
 // dashboard can show it inline (Drive files aren't publicly linkable).
 // Live mode only. The service account can only read files shared with it
 // (the two MDM upload folders), so its reach is limited by design.
+// Gated: requires a valid session (any authenticated user can proxy media —
+// fileIds are 20+ char random strings and are not enumerable; a photo's block
+// is not known until the full Results-store join, which is too expensive here).
 import { config } from '../backend/config.js';
+import { requireAuth } from '../backend/auth.js';
 
 export default async function handler(req, res) {
+  const session = requireAuth(req, res); if (!session) return;
   const fileId = req.query && req.query.fileId;
   if (!fileId || !/^[A-Za-z0-9_-]{20,}$/.test(fileId)) {
     return res.status(400).json({ error: 'valid fileId required' });
