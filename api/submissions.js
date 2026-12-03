@@ -4,13 +4,9 @@
 // per reporting date, the set of UDISE codes that have submitted. Used by the
 // dashboard so the submission count and the "yet to report" list update through
 // the day, before the nightly AI batch populates the results store.
-// Gated: returns only schools in the caller's allowed blocks.
 import { config } from '../backend/config.js';
-import { requireAuth } from '../backend/auth.js';
 
 export default async function handler(req, res) {
-  const session = requireAuth(req, res); if (!session) return;
-  const allowed = new Set(session.blocks || []);
   try {
     if (config.dataMode !== 'live') {
       res.status(200).json({ mode: 'sample', rosterSize: 0, dates: [], submittedByDate: {} });
@@ -19,18 +15,6 @@ export default async function handler(req, res) {
     const { getDailySubmissions } = await import('../backend/source.js');
     const { readRoster } = await import('../backend/roster.js');
     const [subs, roster] = await Promise.all([getDailySubmissions(), readRoster()]);
-    // Optional ?block= further-narrow (district user switching views).
-    const picked = req.query && req.query.block;
-    let scopeBlocks;
-    if (picked && picked !== 'all') {
-      if (!allowed.has(picked)) { res.status(403).json({ error: 'block not permitted' }); return; }
-      scopeBlocks = new Set([picked]);
-    } else {
-      scopeBlocks = allowed;
-    }
-    // Roster filtered to scope blocks; UDISEs outside are hidden.
-    const allowedUdises = new Set(roster.filter((s) => scopeBlocks.has(s.block)).map((s) => String(s.udise)));
-    const filteredRoster = roster.filter((s) => scopeBlocks.has(s.block));
 
     const byDate = {};        // date -> Set(udise)
     const commentsByDate = {}; // date -> { udise: comment string }
@@ -38,7 +22,6 @@ export default async function handler(req, res) {
       const d = s.date;
       const u = String((s.school && s.school.udise) || '').trim();
       if (!d || !u) continue;
-      if (!allowedUdises.has(u)) continue;      // block-scope filter
       (byDate[d] || (byDate[d] = new Set())).add(u);
       const c = String(s.comment || '').trim();
       if (c) {
@@ -51,11 +34,12 @@ export default async function handler(req, res) {
     const submittedByDate = {};
     for (const d of dates) submittedByDate[d] = [...byDate[d]];
 
-    res.setHeader('Cache-Control', 'private, max-age=60');
+    // Short cache so the dashboard stays near-live but doesn't hammer Sheets.
+    res.setHeader('Cache-Control', 's-maxage=120, stale-while-revalidate=300');
     res.status(200).json({
       mode: 'live',
       generatedAt: new Date().toISOString(),
-      rosterSize: filteredRoster.length,
+      rosterSize: roster.length,
       dates,
       submittedByDate,
       commentsByDate,
